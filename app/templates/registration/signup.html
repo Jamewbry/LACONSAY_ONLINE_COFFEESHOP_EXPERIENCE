@@ -1,0 +1,205 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - Hiraya Coffee</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: #f7f5f2;
+      color: #333;
+      line-height: 1.6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    /* ===== Compact Signup Card ===== */
+    .signup-card {
+      background: #fff;
+      padding: 30px 20px;
+      border-radius: 14px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      max-width: 360px;
+      width: 100%;
+      transition: transform 0.3s ease;
+    }
+
+    .signup-card:hover {
+      transform: translateY(-2px);
+    }
+
+    h1 {
+      color: #b88c5a;
+      text-align: center;
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    label {
+      font-weight: 600;
+      color: #555;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    input {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 0.95rem;
+      width: 100%;
+      outline: none;
+      transition: border 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    input:focus {
+      border-color: #b88c5a;
+      box-shadow: 0 0 4px rgba(184, 140, 90, 0.3);
+    }
+
+    button {
+      padding: 12px;
+      border: none;
+      border-radius: 28px;
+      background: #b88c5a;
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+      margin-top: 6px;
+    }
+
+    button:hover {
+      background: #a37749;
+      transform: translateY(-1px);
+    }
+
+    .login-link {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: #666;
+    }
+
+    .login-link a {
+      color: #b88c5a;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .login-link a:hover {
+      color: #a37749;
+    }
+
+    .field-error {
+      color: #ff4d4f;
+      font-size: 0.8rem;
+      margin-top: 2px;
+    }
+
+    /* Responsive */
+    @media (max-width: 400px) {
+      .signup-card {
+        padding: 25px 15px;
+      }
+
+      h1 {
+        font-size: 1.4rem;
+      }
+
+      input {
+        font-size: 0.9rem;
+      }
+
+      button {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="signup-card">
+    <h1>Create Account</h1>
+
+    <form method="post">
+      {% csrf_token %}
+
+      <div>
+        <label for="id_username">Username</label>
+        {{ form.username }}
+        {% if form.username.errors %}
+          <div class="field-error">{{ form.username.errors|striptags }}</div>
+        {% endif %}
+      </div>
+
+      <div>
+        <label for="id_email">Email address</label>
+        {{ form.email }}
+        {% if form.email.errors %}
+          <div class="field-error">{{ form.email.errors|striptags }}</div>
+        {% endif %}
+      </div>
+
+      <div>
+        <label for="id_age">Age</label>
+        {{ form.age }}
+        {% if form.age.errors %}
+          <div class="field-error">{{ form.age.errors|striptags }}</div>
+        {% endif %}
+      </div>
+
+      <div>
+        <label for="id_phone_number">Phone number</label>
+        {{ form.phone_number }}
+        {% if form.phone_number.errors %}
+          <div class="field-error">{{ form.phone_number.errors|striptags }}</div>
+        {% endif %}
+      </div>
+
+      <div>
+        <label for="id_password1">Password</label>
+        {{ form.password1 }}
+        {% if form.password1.errors %}
+          <div class="field-error">{{ form.password1.errors|striptags }}</div>
+        {% endif %}
+      </div>
+
+      <div>
+        <label for="id_password2">Confirm Password</label>
+        {{ form.password2 }}
+        {% if form.password2.errors %}
+          <div class="field-error">{{ form.password2.errors|striptags }}</div>
+        {% endif %}
+      </div>
+
+      <button type="submit">Create Account</button>
+    </form>
+
+    <p class="login-link">
+      Already have an account? <a href="{% url 'login' %}">Login</a>
+    </p>
+  </div>
+
+</body>
+</html>

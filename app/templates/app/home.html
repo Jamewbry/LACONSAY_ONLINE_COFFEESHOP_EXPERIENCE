@@ -1,8 +1,622 @@
-{% extends 'app/base.html' %}
 {% load static %}
-{% block content %}
-<h1>Hello World</h1>
-<img class="mylogo" src="{% static 'images/bhea.jpg' %}">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hiraya Coffee</title>
+  <link rel="stylesheet" href="{% static 'css/home.css' %}">
+  <style>
+/* --- Reset --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
 
-{% endblock %}
+body {
+  background: #FAF3E0; /* soft latte */
+  color: #333333;
+  line-height: 1.6;
+}
 
+
+/* --- Header --- */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #8B4513; /* dark coffee brown */
+}
+
+.menu-btn {
+  font-size: 1.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #333;
+}
+
+/* --- Sidebar (Gradient Coffee Palette) --- */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: -300px; /* hidden */
+  width: 260px;
+  height: 100vh;
+  background: linear-gradient(180deg, #F5E1C3 0%, #D9B382 100%); /* soft latte → caramel */
+  color: #8B4513; /* dark coffee text */
+  padding: 20px;
+  box-shadow: 2px 0 12px rgba(0,0,0,0.1);
+  transition: 0.3s;
+  z-index: 1100;
+}
+
+.sidebar.active {
+  left: 0;
+}
+
+.close-btn {
+  font-size: 1.2rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  float: right;
+  color: #8B4513;
+}
+
+.sidebar nav ul {
+  list-style: none;
+  margin-top: 40px;
+}
+
+.sidebar nav ul li {
+  margin-bottom: 20px;
+}
+
+.sidebar nav ul li a,
+.sidebar nav ul li button.logout-btn {
+  display: block;
+  padding: 10px 15px;
+  margin-bottom: 10px;
+  text-decoration: none;
+  font-weight: 500;
+  border-radius: 8px;
+  text-align: center;
+  background: #FDF6E3; /* soft cream / very light */
+  color: #8B4513; /* dark coffee text */
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.sidebar nav ul li a:hover,
+.sidebar nav ul li button.logout-btn:hover {
+  background: #C67C53; /* caramel accent */
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+
+/* --- Overlay --- */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.3);
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s;
+  z-index: 100;
+}
+
+.overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* --- Hero Section --- */
+/* Hero Section - smaller & coffee vibe */
+.hero {
+  margin-top: 60px;
+  padding: 60px 20px; /* smaller than before */
+  background: linear-gradient(135deg, #D9B382, #C67C53); /* warm coffee gradient */
+  color: #fff;
+  text-align: center;
+  position: relative;
+  border-radius: 12px;
+}
+
+/* Optional overlay for text readability */
+.hero::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.15); /* lighter than before, not gray */
+  z-index: 1;
+}
+
+/* Hero content */
+.hero-card {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+  margin: auto;
+}
+
+.hero h1 {
+  font-size: 2rem; /* smaller font */
+  margin-bottom: 15px;
+}
+
+.hero p {
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+}
+
+.btn {
+  background: linear-gradient(135deg, #C67C53, #D9B382);
+  color: #fff;
+  padding: 10px 25px;
+  border-radius: 25px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: linear-gradient(135deg, #D9B382, #C67C53);
+}
+
+/* --- Products Section --- */
+/* --- Product Cards Design Upgrade --- */
+/* --- Product Card --- */
+.product {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.product img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+.product-card {
+  padding: 10px 10px; /* konti lang para lapit sa image */
+}
+
+.product-card h3 {
+  color: #8B4513;
+  margin: 10px 0 5px 0; /* lapit na sa image */
+  font-size: 1.1rem;
+}
+
+.product-card .description {
+  font-size: 0.9rem;
+  font-weight: normal;
+  margin-bottom: 15px;
+  color: #5C4033;
+  line-height: 1.4;
+  height: auto;
+  overflow: visible;
+  border: 1px solid #D9B382;
+  padding: 10px;
+  border-radius: 8px;
+  background: #FFF4E3;
+}
+
+
+
+
+
+.product-card .price {
+  font-weight: bold;
+  margin-bottom: 15px;
+  color: #C67C53; /* caramel accent */
+  font-size: 1.1rem;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.action-btn {
+  flex: 1;
+  text-align: center;
+  padding: 10px 0;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s;
+  font-size: 0.95rem;
+}
+
+.add-cart {
+  background: #8B4513; /* dark coffee */
+  color: #fff;
+}
+
+.add-cart:hover {
+  background: #C67C53; /* caramel hover */
+  color: #fff;
+}
+.hero-text {
+  font-weight: 600; /* semi-bold */
+  font-size: 1.1rem;
+  color: #fff; /* keep it visible on gradient */
+  line-height: 1.6;
+}
+
+}
+.buy-now {
+  background: #C67C53; /* caramel button */
+  color: #fff;
+}
+
+.buy-now:hover {
+  background: #8B4513; /* dark coffee hover */
+  color: #fff;
+}
+
+/* --- Responsive --- */
+@media(max-width: 768px) {
+  .hero h1 {
+    font-size: 2rem;
+  }
+  .product-card .description {
+    height: auto;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <button class="close-btn" id="closeBtn">✕</button>
+    {% if user.is_authenticated %}
+      <div class="user-info">Welcome, {{ user.username }}!</div>
+    {% endif %}
+    <nav>
+      <ul>
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'cart' %}">Cart</a></li>
+        <li><a href="{% url 'about' %}">About</a></li>
+        <li><a href="{% url 'coffeeshop_list' %}">Coffee Shops</a></li>
+        <li><a href="{% url 'contact' %}">Contact</a></li>
+        {% if user.is_authenticated %}
+          <li>
+            <form method="post" action="{% url 'logout' %}">
+              {% csrf_token %}
+              <button type="submit" class="logout-btn">Logout</button>
+            </form>
+          </li>
+        {% else %}
+          <li><a href="{% url 'login' %}">Login</a></li>
+          <li><a href="{% url 'signup' %}">Signup</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+  </div>
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">Hiraya Coffee</div>
+    <button class="menu-btn" id="menuBtn">&#9776;</button>
+  </header>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-card">
+        <h1>Freshly Brewed Coffee for Every Moment</h1>
+       <div class="hero-text">
+  <p style="font-weight:600;">
+    Coffee is more than just a drink—it’s a moment, a ritual, and a way to awaken the senses. Every cup tells a story, from the rich aroma that greets you to the lingering flavors that make each sip unforgettable. Whether you’re starting your morning, taking a midday pause, or sharing laughter with friends, coffee has the power to transform ordinary moments into something special.
+  </p>
+
+  <p style="font-weight:600;">
+    Our selection celebrates the diversity of coffee: bold and intense espressos, creamy lattes, and refreshing iced blends, each crafted to perfection. We carefully source high-quality beans, roasted to bring out their unique character and aroma. Every cup is prepared with precision, passion, and care, ensuring a delightful experience for every coffee lover.
+  </p>
+
+
+
+  <p style="font-weight:600;">
+    Sustainability and quality are at the heart of everything we do. From responsibly sourced beans to mindful preparation, each cup respects the environment and supports communities around the world. The journey from farm to cup is guided by care, integrity, and a dedication to excellence.
+  </p>
+
+  <p style="font-weight:600;">
+    Every pour, every blend, every aroma is crafted to delight the senses and elevate your coffee experience. Step in, take a moment, and enjoy a coffee that inspires, comforts, and energizes. Because every moment deserves a freshly brewed cup.
+  </p>
+</div>
+                <a href="#products" class="btn">View Menu</a>
+      </div>
+    </section>
+
+    <!-- Products Section -->
+        <section id="products" class="products">
+      <h2>Our Coffee Menu</h2>
+      <div class="product-grid">
+        <!-- Iced Latte -->
+        <div class="product">
+          <img src="{% static 'images/Americano.jpg' %}" alt="Americano">
+          <div class="product-card">
+            <h3>Americano</h3>
+            <p class="description">A classic coffee made with rich espresso and hot water, delivering a smooth, bold, and balanced flavor. Perfect for those who enjoy the pure, authentic taste of coffee without milk or sugar.</p>
+            <p class="price">₱120</p>
+            <div class="actions">
+              <a class="action-btn add-cart" href="{% url 'cart_add' 'Americano' %}">Add</a>
+              <a class="action-btn buy-now" href="{% url 'order_page' 'Americano' %}">Order</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Breve -->
+        <div class="product">
+          <img src="{% static 'images/Breve.jpg' %}" alt="Breve">
+          <div class="product-card">
+            <h3>Breve</h3>
+            <p class="description">A rich and indulgent espresso-based drink made with steamed half-and-half instead of regular milk. The Breve delivers a creamy, smooth, and velvety texture with a fuller, slightly sweeter flavor than a traditional latte. Perfect for those who enjoy a bold yet luxuriously creamy coffee experience.</p>
+            <p class="price">₱120</p>
+            <div class="actions">
+              <a class="action-btn add-cart" href="{% url 'cart_add' 'Breve' %}">Add</a>
+              <a class="action-btn buy-now" href="{% url 'order_page' 'Breve' %}">Order</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cappuccino -->
+        <div class="product">
+          <img src="{% static 'images/cappuchino.jpg' %}" alt="Cappuccino">
+          <div class="product-card">
+            <h3>Cappuccino</h3>
+            <p class="description">A classic Italian favorite made with a perfect balance of rich espresso, steamed milk, and a layer of velvety milk foam. Smooth, creamy, and full of flavor, the cappuccino offers a bold coffee taste with a light and airy texture in every sip. Ideal for those who enjoy a comforting and well-balanced coffee experience.</p>
+            <p class="price">₱130</p>
+            <div class="actions">
+              <a class="action-btn add-cart" href="{% url 'cart_add' 'cappuchino' %}">Add</a>
+              <a class="action-btn buy-now" href="{% url 'order_page' 'cappuchino' %}">Order</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cherry Kirsch Mocha Decadence -->
+        <div class="product">
+          <img src="{% static 'images/Cherry_Kirsch_Mocha_Decadence.jpg' %}" alt="Cherry Kirsch Mocha Decadence">
+          <div class="product-card">
+            <h3>Cherry Kirsch Mocha </h3>
+            <p class="description">A luxurious blend of bold espresso, rich chocolate, and smooth steamed milk, infused with the sweet and fruity essence of cherry kirsch. Topped with creamy foam and a hint of indulgent sweetness, this drink offers a perfect balance of deep mocha flavor and vibrant cherry notes. A decadent treat crafted for those who love a unique and elegant coffee experience.</p>
+            <p class="price">₱128</p>
+            <div class="actions">
+              <a class="action-btn add-cart" href="{% url 'cart_add' 'Cherry_Kirsch_Mocha_Decadence' %}">Add</a>
+              <a class="action-btn buy-now" href="{% url 'order_page' 'Cherry_Kirsch_Mocha_Decadence' %}">Order</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Caramel Macchiato -->
+        <div class="product">
+          <img src="{% static 'images/Cramel_Macchiato.jpg' %}" alt="Caramel Macchiato">
+          <div class="product-card">
+            <h3>Caramel Macchiato</h3>
+            <p class="description">A deliciously layered espresso drink made with smooth steamed milk, rich espresso, and a sweet drizzle of caramel. Creamy, bold, and perfectly balanced, the Caramel Macchiato delivers a blend of strong coffee flavor with warm, buttery caramel sweetness in every sip.</p>
+            <p class="price">₱119</p>
+            <div class="actions">
+              <a class="action-btn add-cart" href="{% url 'cart_add' 'Cramel_Macchiato' %}">Add</a>
+              <a class="action-btn buy-now" href="{% url 'order_page' 'Cramel_Macchiato' %}">Order</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hazelnut Iced Coffee -->
+        <div class="product">
+          <img src="{% static 'images/Hazelnut_Iced_Coffee.jpg' %}" alt="Hazelnut Iced Coffee">
+          <div class="product-card">
+            <h3>Hazelnut Iced Coffee</h3>
+            <p class="description">A refreshing blend of smooth brewed coffee poured over ice and infused with rich, nutty hazelnut flavor. Lightly sweet and perfectly chilled, this drink delivers a cool, creamy, and aromatic coffee experience—ideal for a flavorful pick-me-up any time of the day.</p>
+            <p class="price">₱120</p>
+            <div class="actions">
+              <a class="action-btn add-cart" href="{% url 'cart_add' 'Hazelnut_Iced_Coffee' %}">Add</a>
+              <a class="action-btn buy-now" href="{% url 'order_page' 'Hazelnut_Iced_Coffee' %}">Order</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hot Chocolate -->
+        <div class="product">
+          <img src="{% static 'images/Hot_Chocolate.jpg' %}" alt="Hot Chocolate">
+          <div class="product-card">
+            <h3>Hot Chocolate</h3>
+            <p class="description">A comforting and creamy drink made with rich chocolate blended into smooth steamed milk. Sweet, velvety, and full of chocolatey goodness, this classic beverage is perfect for warming up and enjoying a cozy, indulgent treat any time of the day.</p>
+            <p class="price">₱130</p>
+            <div class="actions">
+              <a class="action-btn add-cart" href="{% url 'cart_add' 'Hot_Chocolate' %}">Add</a>
+              <a class="action-btn buy-now" href="{% url 'order_page' 'Hot_Chocolate' %}">Order</a>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- Hot Chocolate -->
+        <div class="product">
+          <img src="{% static 'images/Java_Chip.jpg' %}" alt="Java Chip">
+          <div class="product-card">
+            <h3>Java Chip</h3>
+            <p class="description">A decadent blend of rich espresso, creamy milk, and chocolate chips, blended to perfection for a sweet, velvety, and indulgent coffee experience.
+                Topped with whipped cream and chocolate drizzle, this treat is perfect for chocolate lovers seeking a refreshing and energizing boost.            </p>
+            <p class="price">₱119</p>
+            <div class="actions">
+              <a class="action-btn add-cart" href="{% url 'cart_add' 'Java_Chip' %}">Add</a>
+              <a class="action-btn buy-now" href="{% url 'order_page' 'Java_Chip' %}">Order</a>
+            </div>
+          </div>
+        </div>
+
+           <div class="product">
+          <img src="{% static 'images/Latte.jpg' %}" alt="Latte">
+          <div class="product-card">
+            <h3>Latte</h3>
+            <p class="description">A smooth and creamy espresso-based drink made with perfectly steamed milk, offering a delicate balance of rich coffee flavor and velvety texture. Lightly sweet and comforting,
+                the Latte is perfect for those who enjoy a classic, mellow coffee experience.    </p>
+            <p class="price">₱130</p>
+            <div class="actions">
+              <a class="action-btn add-cart" href="{% url 'cart_add' 'Latte' %}">Add</a>
+              <a class="action-btn buy-now" href="{% url 'order_page' 'Latte' %}">Order</a>
+            </div>
+          </div>
+        </div>
+
+            <div class="product">
+          <img src="{% static 'images/Macchiato.jpg' %}" alt="Macchiato">
+          <div class="product-card">
+            <h3>Macchiato</h3>
+            <p class="description">A bold and flavorful espresso “stained” with a small layer of steamed milk, creating a rich and intense coffee experience with just a hint of creaminess.
+                Perfect for those who enjoy the pure taste of espresso with a subtle smooth touch. </p>
+            <p class="price">₱129</p>
+            <div class="actions">
+              <a class="action-btn add-cart" href="{% url 'cart_add' 'Macchiato' %}">Add</a>
+              <a class="action-btn buy-now" href="{% url 'order_page' 'Macchiato' %}">Order</a>
+            </div>
+          </div>
+        </div>
+
+            <div class="product">
+          <img src="{% static 'images/Mocha.jpg' %}" alt="Mocha">
+          <div class="product-card">
+            <h3>Mocha</h3>
+            <p class="description">A delightful blend of rich espresso, steamed milk, and velvety chocolate, creating a sweet and indulgent coffee experience. Topped with whipped cream,
+                the Mocha offers a perfect balance of bold coffee flavor and smooth chocolatey goodness—ideal for chocolate and coffee lovers alike.</p>
+            <p class="price">₱120</p>
+            <div class="actions">
+              <a class="action-btn add-cart" href="{% url 'cart_add' 'Mocha' %}">Add</a>
+              <a class="action-btn buy-now" href="{% url 'order_page' 'Mocha' %}">Order</a>
+            </div>
+          </div>
+        </div>
+
+          <div class="product">
+          <img src="{% static 'images/ristretto_coffee.jpg' %}" alt="Mocha">
+          <div class="product-card">
+            <h3>Ristretto Coffee</h3>
+            <p class="description">A concentrated and bold espresso shot made with the same amount of coffee but half the water, delivering a richer, fuller flavor with a smooth,
+                velvety body. Perfect for coffee lovers who enjoy an intense, aromatic, and powerful espresso experience.</p>
+            <p class="price">₱119</p>
+            <div class="actions">
+              <a class="action-btn add-cart" href="{% url 'cart_add' 'ristretto_coffee' %}">Add</a>
+              <a class="action-btn buy-now" href="{% url 'order_page' 'ristretto_coffee' %}">Order</a>
+            </div>
+          </div>
+        </div>
+
+            <div class="product">
+          <img src="{% static 'images/Salted_Caramel_Macchiato.jpg' %}" alt="Salted_Caramel_Macchiato">
+          <div class="product-card">
+            <h3>Salted Caramel Macchiato</h3>
+            <p class="description">A luxurious layered espresso drink made with steamed milk, rich espresso, and a sweet-salty caramel drizzle. Creamy, indulgent, and perfectly balanced,
+                this beverage combines the bold flavor of coffee with a touch of buttery caramel and a hint of sea salt for a truly decadent experience.</p>
+            <p class="price">₱120</p>
+            <div class="actions">
+              <a class="action-btn add-cart" href="{% url 'cart_add' 'Salted_Caramel_Macchiato' %}">Add</a>
+              <a class="action-btn buy-now" href="{% url 'order_page' 'Salted_Caramel_Macchiato' %}">Order</a>
+            </div>
+          </div>
+        </div>
+
+           <div class="product">
+          <img src="{% static 'images/Spanish_Latte.jpg' %}" alt="Spanish_Latte">
+          <div class="product-card">
+            <h3>Spanish Latte</h3>
+            <p class="description">A smooth and sweet espresso-based drink made with steamed milk and a touch of condensed milk, creating a creamy, rich, and slightly caramelized flavor.
+                Perfect for 2hose who enjoy a velvety latte with a hint of sweetness in every sip.</p>
+            <p class="price">₱129</p>
+            <div class="actions">
+              <a class="action-btn add-cart" href="{% url 'cart_add' 'Spanish_Latte' %}">Add</a>
+              <a class="action-btn buy-now" href="{% url 'order_page' 'Spanish_Latte' %}">Order</a>
+            </div>
+          </div>
+        </div>
+
+           <div class="product">
+          <img src="{% static 'images/White_Mocha.jpg' %}" alt="White_Mocha">
+          <div class="product-card">
+            <h3>White Mocha</h3>
+            <p class="description">A rich and creamy espresso-based drink made with steamed milk and smooth white chocolate, offering a sweet, velvety, and indulgent coffee experience.
+                Topped with whipped cream, the White Mocha is perfect for those who love a luxurious twist on classic mocha flavors.</p>
+            <p class="price">₱120</p>
+            <div class="actions">
+                <a class="action-btn add-cart" href="{% url 'cart_add' 'White_Mocha' %}">Add</a>
+
+              <a class="action-btn buy-now" href="{% url 'order_page' 'White_Mocha' %}">Order</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add the rest of your product cards here exactly as before -->
+      </div>
+    </section>
+  </div>
+
+<script>
+  // Sidebar toggles
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+  const menuBtn = document.getElementById('menuBtn');
+  const closeBtn = document.getElementById('closeBtn');
+
+  menuBtn.addEventListener('click', () => {
+    sidebar.classList.add('active');
+    overlay.classList.add('active');
+  });
+
+  overlay.addEventListener('click', () => {
+    sidebar.classList.remove('active');
+    overlay.classList.remove('active');
+  });
+
+  closeBtn.addEventListener('click', () => {
+    sidebar.classList.remove('active');
+    overlay.classList.remove('active');
+  });
+
+  // Add to cart alert
+const addButtons = document.querySelectorAll('.add-cart');
+addButtons.forEach(button => {
+  button.addEventListener('click', (e) => {
+    e.preventDefault(); // para hindi mag-reload
+    const url = button.getAttribute('href');
+    fetch(url, { headers: {'x-requested-with': 'XMLHttpRequest'} })
+      .then(res => res.json())
+      .then(data => {
+        alert(`${data.name} added to cart! (Qty: ${data.qty})`);
+      });
+  });
+});
+
+
+</script>
+
+</body>
+</html>

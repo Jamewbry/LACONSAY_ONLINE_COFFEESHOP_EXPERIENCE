@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Order</title>
+<style>
+  /* ================= RESET & BASE ================= */
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+  body { background:#fdf6f6; color:#333; line-height:1.6; }
+
+  /* ================= WRAPPER ================= */
+  .wrap {
+    max-width: 700px;
+    margin: 50px auto;
+    padding: 0 20px;
+  }
+
+  h1 {
+    color:#b88c5a;
+    text-align:center;
+    font-size:2.2rem;
+    margin-bottom:25px;
+  }
+
+  /* ================= CARD ================= */
+  .card {
+    background:#fff;
+    border-radius:20px;
+    padding:30px 25px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    transition:0.3s;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow:0 15px 35px rgba(0,0,0,0.12);
+  }
+
+  .card h2 {
+    color:#5a3e36;
+    font-size:1.8rem;
+    margin-bottom:10px;
+    text-align:center;
+  }
+
+  .muted {
+    color:#7a5c54;
+    font-size:1rem;
+    margin-bottom:20px;
+    text-align:center;
+  }
+
+  /* ================= BUTTONS ================= */
+  .row {
+    display:flex;
+    flex-wrap: wrap;
+    justify-content:center;
+    gap:15px;
+    margin-top:15px;
+  }
+
+  .btn {
+    flex: 1 1 45%;
+    max-width: 150px;
+    padding:12px 0;
+    text-align:center;
+    font-weight:600;
+    border-radius:25px;
+    text-decoration:none;
+    transition:0.3s;
+    color:#fff;
+    background:#b88c5a;
+    box-shadow:0 4px 14px rgba(0,0,0,0.08);
+  }
+
+  .btn:hover {
+    background:#9b6f48;
+    transform: translateY(-2px);
+    box-shadow:0 6px 20px rgba(0,0,0,0.12);
+  }
+
+  /* ================= RESPONSIVE ================= */
+  @media(max-width:500px) {
+    .btn { flex:1 1 100%; max-width:100%; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Order Page</h1>
+
+    <div class="card">
+      <h2>{{ item.name }}</h2>
+      <p class="muted">Price: ₱{{ item.price }}</p>
+
+      <div class="row">
+        <a class="btn" href="{% url 'cart' %}">Go to Cart</a>
+        <a class="btn" href="{% url 'payment' %}">Payment</a>
+        <a class="btn" href="{% url 'home' %}">Back</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

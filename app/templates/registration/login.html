@@ -1,0 +1,167 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Hiraya Coffee</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: #f7f5f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      color: #333;
+    }
+
+    .login-card {
+      background: #fff;
+      padding: 28px 20px;
+      border-radius: 14px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      max-width: 360px;
+      width: 100%;
+      transition: transform 0.3s ease;
+    }
+
+    .login-card:hover {
+      transform: translateY(-2px);
+    }
+
+    h1 {
+      text-align: center;
+      color: #b88c5a;
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #555;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    input {
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      outline: none;
+      transition: border 0.3s ease, box-shadow 0.3s ease;
+      width: 100%;
+    }
+
+    input:focus {
+      border-color: #b88c5a;
+      box-shadow: 0 0 4px rgba(184,140,90,0.3);
+    }
+
+    button {
+      padding: 12px;
+      border: none;
+      border-radius: 28px;
+      background: #b88c5a;
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    button:hover {
+      background: #a37749;
+      transform: translateY(-1px);
+    }
+
+    .signup-link {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: #666;
+    }
+
+    .signup-link a {
+      color: #b88c5a;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .signup-link a:hover {
+      color: #a37749;
+    }
+
+    .field-error {
+      color: #ff4d4f;
+      font-size: 0.8rem;
+      margin-top: 2px;
+    }
+
+    /* Responsive */
+    @media (max-width: 400px) {
+      .login-card {
+        padding: 25px 15px;
+      }
+
+      h1 {
+        font-size: 1.4rem;
+      }
+
+      input, button {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-card">
+    <h1>Login</h1>
+
+    <form method="post">
+      {% csrf_token %}
+
+      <div>
+        <label for="id_username">Username</label>
+        {{ form.username }}
+        {% if form.username.errors %}
+          <div class="field-error">{{ form.username.errors|striptags }}</div>
+        {% endif %}
+      </div>
+
+      <div>
+        <label for="id_password">Password</label>
+        {{ form.password }}
+        {% if form.password.errors %}
+          <div class="field-error">{{ form.password.errors|striptags }}</div>
+        {% endif %}
+      </div>
+
+      <button type="submit">Login</button>
+    </form>
+
+    <p class="signup-link">
+      No account? <a href="{% url 'signup' %}">Sign Up</a>
+    </p>
+  </div>
+
+</body>
+</html>

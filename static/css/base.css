@@ -1,54 +1,193 @@
-h1{
-    color: #4ac1f7;
-}
-.logo{
-    height: 200px;
-    width: auto;
-}
-header {
-    background-color: #1e1e2f;
-    padding: 15px 30px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-}
-
-
-nav {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 40px;
-}
-
-nav a {
-    color: #ffffff;
-    text-decoration: none;
-    font-size: 18px;
-    font-weight: 500;
-    position: relative;
-    transition: color 0.3s ease;
-}
-nav a::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    bottom: -5px;
-    width: 0;
-    height: 2px;
-    background-color: #00bcd4;
-    transition: width 0.3s ease;
-}
-
-nav a:hover {
-    color: #00bcd4;
-}
-
-nav a:hover::after {
-    width: 100%;
-}
-
-@media (max-width: 600px) {
-    nav {
-        flex-direction: column;
-        gap: 15px;
+    /* ======================= RESET & BASE ======================= */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
     }
-}
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        background-color: #f7f9fc;
+        color: #333;
+        line-height: 1.6;
+    }
+
+    h1, h2, h3 {
+        color: #3b4a6b;
+        margin-bottom: 12px;
+    }
+
+    /* ======================= HEADER & NAVBAR ======================= */
+    header {
+        background: linear-gradient(135deg, #dceefc, #b8d4f2);
+        padding: 20px 0;
+        text-align: center;
+        border-radius: 15px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        margin-bottom: 30px;
+    }
+
+    header .logo {
+        height: 120px;
+        width: auto;
+        margin-bottom: 10px;
+    }
+
+    nav {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-top: 10px;
+    }
+
+    nav a {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        background-color: #e3f2fd;
+        color: #3b4a6b;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 16px;
+        padding: 10px 20px;
+        border-radius: 25px;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+    }
+
+    nav a:hover,
+    nav a.active {
+        background-color: #90caf9;
+        color: #fff;
+        transform: translateY(-3px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    /* ======================= FORM - SIDE ALIGN ======================= */
+    form {
+        float: left;
+        width: 300px;
+        background-color: #ffffff;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+        margin: 20px;
+    }
+
+    form div {
+        margin-bottom: 12px;
+    }
+
+    form label {
+        font-weight: 600;
+        display: block;
+        margin-bottom: 4px;
+        color: #2e3b55;
+    }
+
+    form input[type="text"],
+    form input[type="number"],
+    form input[type="file"],
+    form select,
+    form textarea {
+        width: 100%;
+        padding: 8px 10px;
+        border-radius: 6px;
+        border: 1px solid #b0bec5;
+        font-size: 14px;
+        outline: none;
+    }
+
+    form input[type="text"]:focus,
+    form input[type="number"]:focus,
+    form select:focus,
+    form textarea:focus {
+        border-color: #64b5f6;
+        box-shadow: 0 0 3px rgba(100, 181, 246, 0.4);
+    }
+
+    form input[type="submit"] {
+        background-color: #64b5f6;
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 20px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    form input[type="submit"]:hover {
+        background-color: #1976d2;
+        transform: translateY(-2px);
+    }
+
+    /* Clear floats after form */
+    .content-wrapper::after {
+        content: "";
+        display: table;
+        clear: both;
+    }
+
+    /* ======================= TABLES ======================= */
+    table {
+        margin-left: 350px; /* leave space for left-side form */
+        width: calc(100% - 380px);
+        border-collapse: collapse;
+        margin-top: 20px;
+        background-color: #ffffff;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    th, td {
+        padding: 12px 15px;
+        text-align: left;
+        border-bottom: 1px solid #cfd8dc;
+    }
+
+    th {
+        background-color: #e3f2fd;
+        color: #2e3b55;
+        font-weight: 600;
+    }
+
+    td img {
+        border-radius: 8px;
+        max-width: 70px;
+    }
+
+    tfoot td {
+        font-weight: 600;
+        background-color: #f0f4f8;
+    }
+
+    /* ======================= ERRORS ======================= */
+    .error {
+        color: #d32f2f;
+        font-size: 14px;
+        margin-top: 4px;
+    }
+
+    .error-field input,
+    .error-field textarea,
+    .error-field select {
+        border: 1px solid #d32f2f;
+    }
+
+    /* ======================= RESPONSIVE ======================= */
+    @media (max-width: 900px) {
+        form {
+            float: none;
+            width: 90%;
+            margin: 20px auto;
+        }
+
+        table {
+            margin-left: 0;
+            width: 100%;
+        }
+    }

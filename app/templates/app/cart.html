@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cart</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif;}
+    body{background:#FAF3E0;color:#3b2f2f;line-height:1.6;}
+
+    .wrap{
+      max-width:900px;
+      margin:40px auto;
+      padding:0 20px;
+    }
+
+    h1{
+      text-align:center;
+      color:#8B4513; /* dark coffee brown */
+      font-size:2rem;
+      margin-bottom:25px;
+    }
+
+    /* ===== Card Container ===== */
+    .card{
+      background:#fff5eb;
+      border-radius:18px;
+      padding:25px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.12);
+    }
+
+    /* ===== Table Styling ===== */
+    table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:15px;
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow: inset 0 0 6px rgba(140,94,60,0.05);
+    }
+
+    th, td{
+      padding:14px 10px; /* extra horizontal padding for spacing */
+      text-align:left;
+    }
+
+    th{
+      background:#D9B382; /* soft caramel header */
+      color:#fff;
+      font-weight:600;
+      font-size:0.95rem;
+      letter-spacing:0.5px;
+    }
+
+    td{
+      background:#fff;
+      color:#5C4033; /* dark coffee text */
+      font-size:0.92rem;
+    }
+
+    tr:nth-child(even) td{
+      background:#FFF4E3; /* soft cream alternate row */
+    }
+
+    /* ===== Action Buttons in Table ===== */
+    .actions a{
+      display:inline-block;
+      padding:6px 16px;
+      margin-right:6px;
+      border-radius:25px;
+      text-decoration:none;
+      font-weight:500;
+      font-size:0.85rem;
+      transition: all 0.3s ease;
+      box-shadow:0 3px 8px rgba(0,0,0,0.1);
+    }
+
+    .btn{
+      background:#C67C53; /* caramel button */
+      color:#fff;
+    }
+
+    .btn:hover{
+      background:#8B4513; /* dark coffee hover */
+      transform:translateY(-2px) scale(1.05);
+      box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .btn-ghost{
+      background:#FFF4E3; /* soft cream ghost button */
+      color:#8B4513;
+      border:1px solid #D9B382;
+    }
+
+    .btn-ghost:hover{
+      background:#D9B382; /* caramel hover */
+      color:#fff;
+      transform:translateY(-2px) scale(1.05);
+      box-shadow:0 5px 15px rgba(0,0,0,0.15);
+    }
+
+    /* ===== Grand Total ===== */
+    .total{
+      margin-top:18px;
+      font-weight:700;
+      color:#5C4033;
+      font-size:1.15rem;
+      text-align:right;
+    }
+
+    /* ===== Bottom Buttons ===== */
+    .btn-group{
+      display:flex;
+      justify-content:flex-end;
+      gap:12px;
+      margin-top:20px;
+    }
+
+    .btn-group a{
+      flex:1;
+      text-align:center;
+      padding:14px 0;
+      border-radius:28px;
+      background:#C67C53;
+      color:#fff;
+      font-weight:700;
+      text-decoration:none;
+      transition: all 0.3s ease;
+      box-shadow:0 6px 18px rgba(0,0,0,0.12);
+    }
+
+    .btn-group a:hover{
+      background:#8B4513;
+      transform:translateY(-2px) scale(1.03);
+      box-shadow:0 8px 20px rgba(0,0,0,0.25);
+    }
+
+    @media(max-width:600px){
+      .btn-group{flex-direction:column;}
+      .actions a{margin-bottom:5px; display:block;}
+      th, td{padding:12px 8px;}
+    }
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Your Cart</h1>
+
+    <div class="card">
+      {% if items %}
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Price</th>
+              <th>Qty</th>
+              <th>Total</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for i in items %}
+            <tr>
+              <td>{{ i.name }}</td>
+              <td>₱{{ i.price }}</td>
+              <td>{{ i.qty }}</td>
+              <td>₱{{ i.line_total }}</td>
+              <td class="actions">
+                <a class="btn-ghost" href="{% url 'cart_remove' i.slug %}">Remove</a>
+                <a class="btn" href="{% url 'order_page' i.slug %}">Buy</a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+
+        <div class="total">Grand Total: ₱{{ total }}</div>
+
+        <div class="btn-group">
+          <a href="{% url 'home' %}">Back</a>
+          <a href="{% url 'payment' %}">Pay</a>
+        </div>
+
+      {% else %}
+        <p style="text-align:center; padding:20px;">Your cart is empty.</p>
+        <div class="btn-group">
+          <a href="{% url 'home' %}">Back</a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</body>
+</html>

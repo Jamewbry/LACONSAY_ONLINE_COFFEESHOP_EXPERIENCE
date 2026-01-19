@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CoffeeShop Records</title>
+  <style>
+    /* ===== Base ===== */
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins','Montserrat',sans-serif; }
+    body { background:#FAF3E0; color:#3b2f2f; line-height:1.6; }
+
+    /* ===== Sidebar ===== */
+    .sidebar {
+      position: fixed; left: 0; top:0;
+      width: 260px; height:100%;
+      background:#FDF6E3;
+      padding:50px 20px;
+      box-shadow:6px 0 25px rgba(0,0,0,0.12);
+      display:flex; flex-direction:column; gap:20px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      z-index:1000; border-right:1px solid #e0d6c1; border-radius:0 20px 20px 0;
+    }
+    .sidebar.hidden { transform: translateX(-105%); }
+    .sidebar .logo { font-size:2rem; font-weight:900; color:#6b4f4f; text-align:center; margin-bottom:30px; letter-spacing:2px; text-shadow:1px 1px 2px rgba(0,0,0,0.1); }
+    .sidebar nav ul { list-style:none; display:flex; flex-direction:column; gap:15px; }
+    .sidebar nav ul li a, .sidebar nav ul li button.logout-btn {
+      display:block; padding:12px 16px; border-radius:15px; text-decoration:none; font-weight:600; color:#6b4f4f;
+      background:#fffaf3; border:none; cursor:pointer; transition: all 0.3s ease;
+      box-shadow: inset 3px 3px 6px rgba(0,0,0,0.05), inset -3px -3px 6px rgba(255,255,255,0.7);
+      text-align:center;
+    }
+    .sidebar nav ul li a:hover, .sidebar nav ul li button.logout-btn:hover {
+      background:#c99b6f; color:#fff; box-shadow:0 6px 18px rgba(0,0,0,0.2);
+    }
+    .user-info {
+      font-weight:700; color:#5a3e2b; margin-bottom:20px; text-align:center; font-size:1rem;
+      padding:12px 0; background:#fffaf3; border-radius:15px;
+      box-shadow: inset 3px 3px 6px rgba(0,0,0,0.05), inset -3px -3px 6px rgba(255,255,255,0.7);
+    }
+
+    /* ===== Header ===== */
+    header {
+      position: sticky; top:0; left:0; right:0;
+      height: 60px; background: linear-gradient(135deg, #D9B382, #C67C53);
+      display:flex; align-items:center; justify-content:space-between;
+      padding:0 25px; box-shadow:0 6px 20px rgba(0,0,0,0.08);
+      z-index:900; color:#fff; border-bottom-left-radius:12px; border-bottom-right-radius:12px;
+    }
+    .header-logo { font-size:1.9rem; font-weight:800; letter-spacing:1px; text-shadow:1px 1px 3px rgba(0,0,0,0.2); }
+    .menu-btn { font-size:2rem; border:none; background:none; cursor:pointer; color:#fff; transition: transform 0.3s ease; }
+    .menu-btn:hover { transform: scale(1.15); color:#fdf0e6; }
+
+    /* ===== Main Container ===== */
+    .main-container { margin-left:280px; padding:50px 25px; transition: margin-left 0.3s ease; }
+    .main-container.full { margin-left:0; }
+
+    /* ===== Card for Table & Form ===== */
+    .container-card {
+      background:#fffaf3; border-radius:25px; padding:40px;
+      box-shadow:12px 12px 25px rgba(0,0,0,0.1), -6px -6px 20px rgba(255,255,255,0.7);
+      border:1px solid #e0d6c1; margin-bottom:50px; transition: transform 0.3s ease;
+    }
+    .container-card:hover { transform:translateY(-5px); }
+    h1 { text-align:center; font-size:2.8rem; color:#5a3e2b; margin-bottom:30px; }
+
+    /* ===== Actions ===== */
+    .actions { display:flex; justify-content:space-between; flex-wrap:wrap; margin-bottom:25px; gap:15px; }
+    .actions .btn-primary {
+      padding:12px 25px; border-radius:30px; background: linear-gradient(135deg,#C67C53,#D9B382);
+      color:#fff; font-weight:700; text-decoration:none;
+      box-shadow:6px 6px 18px rgba(0,0,0,0.1), -3px -3px 12px rgba(255,255,255,0.4);
+      transition: all 0.3s ease;
+    }
+    .actions .btn-primary:hover {
+      background: linear-gradient(135deg,#D9B382,#C67C53); transform: translateY(-3px) scale(1.05);
+      box-shadow:8px 8px 22px rgba(0,0,0,0.2), -4px -4px 15px rgba(255,255,255,0.5);
+    }
+
+    /* ===== Search ===== */
+    .search-form { display:flex; gap:10px; margin-top:10px; }
+    .search-form input {
+      padding:12px 18px; border-radius:15px; border:1px solid #c99b6f; width:280px;
+      transition:0.3s; box-shadow: inset 3px 3px 6px rgba(0,0,0,0.05), inset -3px -3px 6px rgba(255,255,255,0.7);
+    }
+    .search-form input:focus { outline:none; border-color:#5a3e2b; box-shadow:0 0 8px rgba(198,124,83,0.4); }
+    .search-form button {
+      padding:12px 22px; border:none; border-radius:30px; font-weight:600; cursor:pointer;
+      background:#c99b6f; color:#fff;
+      box-shadow:6px 6px 18px rgba(0,0,0,0.1), -3px -3px 12px rgba(255,255,255,0.4);
+      transition: all 0.3s ease;
+    }
+    .search-form button:hover { background:#5a3e2b; transform:translateY(-2px) scale(1.03); box-shadow:8px 8px 22px rgba(0,0,0,0.2), -4px -4px 15px rgba(255,255,255,0.5); }
+
+    /* ===== Table ===== */
+    .table-wrapper { overflow-x:auto; }
+    table {
+      width:100%; border-collapse:collapse; min-width:900px; border-radius:15px;
+      overflow:hidden; box-shadow:6px 6px 18px rgba(0,0,0,0.08), -3px -3px 12px rgba(255,255,255,0.5);
+    }
+    thead { background: linear-gradient(135deg,#D9B382,#C67C53); }
+    thead th { color:#fff; font-weight:700; padding:14px 12px; text-align:center; letter-spacing:0.5px; }
+    tbody td { padding:12px 10px; color:#4b3a36; text-align:center; border-bottom:1px solid #eee; }
+    tbody tr:hover { background:#fff7f0; transform:scale(1.01); transition:0.2s; }
+    .thumb { width:80px; height:60px; object-fit:cover; border-radius:12px; box-shadow:2px 4px 10px rgba(0,0,0,0.08); }
+
+    /* ===== Action Buttons ===== */
+    .btn-view,.btn-edit,.btn-delete {
+      padding:6px 14px; border-radius:12px; font-size:0.9rem; font-weight:600;
+      color:#fff; text-decoration:none; transition: all 0.3s ease;
+    }
+    .btn-view{background-color:#4caf50;} .btn-view:hover{background-color:#3e8e41; transform:scale(1.1);}
+    .btn-edit{background-color:#2196f3;} .btn-edit:hover{background-color:#0b7dda; transform:scale(1.1);}
+    .btn-delete{background-color:#f44336;} .btn-delete:hover{background-color:#da190b; transform:scale(1.1);}
+    tfoot td { font-weight:700; background:#fdf0e6; color:#5a3e2b; padding:12px; text-align:center; }
+
+    /* ===== Form Card ===== */
+    .form-card {
+      background:#fffaf3; border-radius:20px; padding:30px; border:2px solid #b88c5a;
+      box-shadow:6px 6px 20px rgba(0,0,0,0.08), -3px -3px 15px rgba(255,255,255,0.5); margin-bottom:50px;
+      transition: transform 0.3s ease;
+    }
+    .form-card:hover { transform:translateY(-5px); }
+    .form-card .form-group { display:flex; flex-direction:column; margin-bottom:20px; }
+    .form-card label { font-weight:600; margin-bottom:8px; color:#6b4f4f; }
+    .form-card input[type="text"], .form-card input[type="number"], .form-card input[type="file"] {
+      padding:12px 16px; border-radius:15px; border:1px solid #ddd; font-size:1rem; outline:none;
+      transition:border 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: inset 3px 3px 6px rgba(0,0,0,0.05), inset -3px -3px 6px rgba(255,255,255,0.7);
+    }
+    .form-card input:focus { border-color:#b88c5a; box-shadow:0 0 8px rgba(184,140,90,0.3); }
+    .btn-submit { background:#b88c5a; color:#fff; padding:12px 25px; border-radius:30px; border:none; font-weight:700; cursor:pointer; width:100%; transition:0.3s; }
+    .btn-submit:hover { background:#a37749; transform:translateY(-2px) scale(1.02); }
+    .preview { text-align:center; margin-top:10px; }
+    .preview img { max-width:150px; border-radius:12px; box-shadow:3px 6px 15px rgba(0,0,0,0.1); display:none; }
+
+    /* ===== Responsive ===== */
+    @media(max-width:950px){ .main-container{margin-left:0;} .sidebar{transform:translateX(-105%);} }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <div class="logo">Hiraya Coffee</div>
+    {% if user.is_authenticated %}
+      <div class="user-info">Welcome, {{ user.username }}!</div>
+    {% endif %}
+    <nav>
+      <ul>
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'cart' %}">Cart</a></li>
+        <li><a href="{% url 'about' %}">About</a></li>
+        <li><a href="{% url 'coffeeshop_list' %}">Coffee Shops</a></li>
+        <li><a href="{% url 'contact' %}">Contact</a></li>
+        {% if user.is_authenticated %}
+          <li>
+            <form method="post" action="{% url 'logout' %}">{% csrf_token %}
+              <button type="submit" class="logout-btn">Logout</button>
+            </form>
+          </li>
+        {% else %}
+          <li><a href="{% url 'login' %}">Login</a></li>
+          <li><a href="{% url 'signup' %}">Signup</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <button class="menu-btn" id="menuBtn">&#9776;</button>
+    <div class="header-logo">CoffeeShop Records</div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="main-container" id="mainContainer">
+
+    <!-- Table Card -->
+    <div class="container-card">
+      <h1>CoffeeShop Records</h1>
+      <div class="actions">
+        <form method="get" class="search-form">
+          <input type="text" name="q" placeholder="Search CoffeeShop..." value="{{ search_query }}">
+          <button type="submit">Search</button>
+        </form>
+        <a href="{% url 'coffeeshop_create' %}" class="btn-primary">Add New CoffeeShop</a>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Author</th>
+              <th>Description</th>
+              <th>Price</th>
+              <th>Date Added</th>
+              <th>Image</th>
+              <th>View</th>
+              <th>Edit</th>
+              <th>Delete</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for shop in coffeeshops %}
+            <tr>
+              <td>{{ shop.name }}</td>
+              <td>{{ shop.author.username }}</td>
+              <td>{{ shop.location|default:"—" }}</td>
+              <td>₱ {{ shop.price }}</td>
+              <td>{{ shop.created_at|date:"M d, Y h:i A" }}</td>
+              <td>
+                {% if shop.image %}
+                  <img src="{{ shop.image.url }}" class="thumb">
+                {% else %}
+                  No Image
+                {% endif %}
+              </td>
+              <td><a href="{% url 'coffeeshop_detail' shop.pk %}" class="btn-view">View</a></td>
+              <td><a href="{% url 'coffeeshop_update' shop.pk %}" class="btn-edit">Edit</a></td>
+              <td><a href="{% url 'coffeeshop_delete' shop.pk %}" class="btn-delete" onclick="return confirm('Are you sure?');">Delete</a></td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="9">No CoffeeShop records found.</td></tr>
+            {% endfor %}
+          </tbody>
+          <tfoot>
+            <tr><td colspan="3"><strong>Total Records</strong></td><td>{{ total_items }}</td><td colspan="5"></td></tr>
+            <tr><td colspan="3"><strong>Total Price</strong></td><td>₱{{ sum_coffeeshop_price }}</td><td colspan="5"></td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- JS -->
+  <script>
+    const sidebar = document.getElementById('sidebar');
+    const menuBtn = document.getElementById('menuBtn');
+    const mainContainer = document.getElementById('mainContainer');
+
+    menuBtn.addEventListener('click', () => {
+      sidebar.classList.toggle('hidden');
+      mainContainer.classList.toggle('full');
+    });
+
+    function previewImage(event){
+      const output = document.getElementById('output');
+      if(event.target.files && event.target.files[0]){
+        output.src = URL.createObjectURL(event.target.files[0]);
+        output.style.display = "block";
+      }
+    }
+  </script>
+
+</body>
+</html>

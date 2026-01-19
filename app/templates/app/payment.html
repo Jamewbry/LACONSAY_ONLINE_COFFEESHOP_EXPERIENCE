@@ -1,0 +1,208 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment</title>
+  <style>
+    /* Reset */
+    * {margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif;}
+    body {background:#fdf8f3; color:#4b3621; line-height:1.6;}
+
+    .wrap {
+      max-width: 750px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    h1 {
+      color:#8b5e3c;
+      text-align:center;
+      margin-bottom:30px;
+      font-size:2.2rem;
+      letter-spacing:1px;
+    }
+
+    .card {
+      background:#fffaf0;
+      border-radius:20px;
+      padding:30px 25px;
+      box-shadow:0 8px 25px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow:0 15px 40px rgba(0,0,0,0.12);
+    }
+
+    .product-summary {
+      display:flex;
+      align-items:center;
+      gap:18px;
+      margin-bottom:18px;
+      background:#fef6ed;
+      padding:15px;
+      border-radius:15px;
+      box-shadow: inset 0 0 6px rgba(139,94,60,0.1);
+      transition: all 0.3s ease;
+    }
+    .product-summary:hover {
+      background:#f5e8d4;
+    }
+
+    .product-summary img {
+      width:90px;
+      height:90px;
+      object-fit:cover;
+      border-radius:15px;
+      border:2px solid #d9b382; /* coffee accent border */
+      background:#fff;
+    }
+
+    .product-summary div p {
+      margin-bottom:5px;
+      font-size:0.95rem;
+      color:#5c4033;
+    }
+
+    label {
+      display:block;
+      font-weight:600;
+      margin-top:20px;
+      margin-bottom:8px;
+      color:#5c4033;
+    }
+
+    input[type="number"], select {
+      width:100%;
+      padding:12px;
+      border-radius:12px;
+      border:1px solid #d9b382;
+      outline:none;
+      font-size:0.95rem;
+      transition: all 0.3s ease;
+      background:#fff8f0;
+    }
+
+    input[type="number"]:focus, select:focus {
+      border-color:#8b5e3c;
+      box-shadow:0 0 6px rgba(139,94,60,0.3);
+    }
+
+    .muted {
+      color:#5c4033;
+      margin-top:10px;
+      font-size:1rem;
+      font-weight:600;
+    }
+
+    .row {
+      display:flex;
+      flex-wrap:wrap;
+      gap:15px;
+      margin-top:20px;
+    }
+
+    .btn {
+      flex:1;
+      text-align:center;
+      padding:14px 0;
+      border-radius:28px;
+      background: linear-gradient(135deg, #8b5e3c, #d9b382);
+      color:#fff;
+      font-weight:700;
+      text-decoration:none;
+      cursor:pointer;
+      transition: all 0.3s ease;
+      box-shadow:0 4px 12px rgba(139,94,60,0.3);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow:0 8px 20px rgba(139,94,60,0.35);
+      background: linear-gradient(135deg, #d9b382, #8b5e3c);
+    }
+
+    @media(max-width:600px){
+      .product-summary {flex-direction:column; text-align:center;}
+      .product-summary img {margin-bottom:10px;}
+      .row {flex-direction:column;}
+    }
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Payment Page</h1>
+
+    <div class="card">
+      {% if items %}
+        {% for product in items %}
+        <div class="product-summary">
+          <!-- Product Image -->
+          {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+          {% else %}
+            <img src="{% static 'images/default-product.png' %}" alt="No Image">
+          {% endif %}
+
+          <!-- Product Details -->
+          <div>
+            <p><strong>{{ product.name }}</strong></p>
+            <p>Price: ₱{{ product.price }}</p>
+            <p>Quantity: {{ product.qty }}</p>
+            <p>Subtotal: ₱{{ product.line_total }}</p>
+          </div>
+        </div>
+        {% endfor %}
+
+        <p class="muted"><strong>Total Amount: ₱<span id="totalPrice">{{ total }}</span></strong></p>
+
+        <label for="paymentMethod">Payment Method:</label>
+        <select id="paymentMethod">
+          <option value="gcash">GCash</option>
+          <option value="credit">Credit Card</option>
+          <option value="cash">Cash on Delivery</option>
+        </select>
+
+        <label for="amountPaid">Amount Paid:</label>
+        <input type="number" id="amountPaid" placeholder="Enter amount you will pay" />
+
+        <p class="muted" id="changeText">Change: ₱0.00</p>
+
+        <div class="row">
+          <button class="btn" id="confirmPayment">Confirm Payment</button>
+          <a class="btn" href="{% url 'cart' %}">Back to Cart</a>
+          <a class="btn" href="{% url 'home' %}">Back to Home</a>
+        </div>
+      {% else %}
+        <p style="text-align:center; margin-top:20px;">Your cart is empty. <a href="{% url 'home' %}" style="color:#8b5e3c; font-weight:600;">Go back to menu</a></p>
+      {% endif %}
+    </div>
+  </div>
+
+  <script>
+    const totalPrice = parseFloat('{{ total|default:"0" }}');
+    const amountPaidInput = document.getElementById('amountPaid');
+    const changeText = document.getElementById('changeText');
+    const confirmBtn = document.getElementById('confirmPayment');
+
+    amountPaidInput.addEventListener('input', () => {
+      const paid = parseFloat(amountPaidInput.value) || 0;
+      const change = paid - totalPrice;
+      changeText.textContent = change >= 0 ? `Change: ₱${change.toFixed(2)}` : 'Not enough payment';
+    });
+
+    confirmBtn.addEventListener('click', () => {
+      const paid = parseFloat(amountPaidInput.value) || 0;
+      if(paid < totalPrice){
+        alert("Insufficient payment! Please enter enough amount.");
+      } else {
+        alert("Payment successful! Thank you for your order.");
+        window.location.href = "{% url 'home' %}";
+      }
+    });
+  </script>
+</body>
+</html>

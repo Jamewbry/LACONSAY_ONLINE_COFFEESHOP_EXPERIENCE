@@ -1,6 +1,449 @@
-{% extends 'app/base.html' %}
-{% block content %}
-<h1>Welcome to My About page!</h1>
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Hiraya Coffee</title>
 
-{% endblock %}
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+<style>
+/* ================= RESET & BASE ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Montserrat', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #fdf6f0;
+  color: #3b2f2f;
+  line-height: 1.7;
+}
+
+/* ================= HEADER ================= */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #fffaf3;
+  padding: 20px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+.logo {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #6b4226;
+}
+
+.menu-btn {
+  font-size: 1.8rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #6b4226; /* ☰ color */
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar {
+  position: fixed;
+  top: 0;
+  right: -280px;
+  width: 240px;
+  height: 100%;
+  background: #fff7f0;
+  box-shadow: -8px 0 30px rgba(0,0,0,0.15);
+  padding: 25px 20px;
+  transition: 0.35s ease;
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar.active { right: 0; }
+
+.sidebar .close-btn {
+  align-self: flex-end;
+  background: #fff3e6;
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  font-size: 1.2rem;
+  color: #6b4226;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.sidebar .close-btn:hover {
+  background: #d4a373;
+  color: #fff;
+}
+
+.sidebar ul {
+  list-style: none;
+  margin-top: 35px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sidebar ul li a {
+  padding: 10px 18px;
+  border-radius: 25px;
+  background: #fff;
+  color: #3b2f2f;
+  font-weight: 500;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: 0.3s;
+}
+
+.sidebar ul li a:hover {
+  background: linear-gradient(135deg, #6b4226, #d4a373);
+  color: #fff;
+  transform: translateX(-4px);
+}
+
+/* Highlight Signup button */
+.sidebar ul li:last-child a {
+  background: linear-gradient(135deg, #6b4226, #d4a373);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+}
+
+/* ================= OVERLAY ================= */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s;
+  z-index: 1050;
+}
+
+.overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ================= CONTAINER ================= */
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 70px 20px;
+}
+
+/* ================= HERO ================= */
+.hero {
+  background: linear-gradient(135deg, #fff1e6, #fce8d9);
+  padding: 90px 30px;
+  border-radius: 30px;
+  text-align: center;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.08);
+  margin-bottom: 70px;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #6b4226;
+  margin-bottom: 25px;
+}
+
+.hero p {
+  max-width: 900px;
+  margin: auto;
+  font-size: 1.15rem;
+  color: #4b3a36;
+}
+
+/* ================= LEARN MORE BUTTON ================= */
+.scroll-btn {
+  display: inline-block;
+  margin-top: 45px;
+  padding: 14px 40px;
+  border-radius: 35px;
+  background: linear-gradient(135deg, #6b4226, #d4a373);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+  transition: 0.3s;
+}
+
+.scroll-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+  background: linear-gradient(135deg, #d4a373, #6b4226);
+}
+
+/* ================= INFO GRID ================= */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.card {
+  background: linear-gradient(135deg, #fff1e6, #fce8d9); /* same as hero */
+  border-radius: 25px;
+  padding: 35px 28px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  transition: 0.35s;
+}
+.card .emoji {
+  display: block;
+  font-size: 3.5rem; /* mas malaki kaysa dati */
+  margin-bottom: 12px;
+  text-align: center; /* center align */
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.12);
+}
+
+/* REMOVE DEFAULT COFFEE EMOJI */
+.card::before {
+  content: none;
+}
+
+
+.card h2 {
+  font-size: 1.5rem;
+  color: #6b4226;
+  margin-bottom: 14px;
+}
+
+.card p, .card li {
+  font-size: 1.05rem;
+  color: #4b3a36;
+}
+
+.card ul {
+  margin-top: 10px;
+  padding-left: 20px;
+}
+
+/* ================= CTA ================= */
+/* ================= CTA ================= */
+.cta {
+  margin-top: 80px;
+  background: linear-gradient(135deg, #fff1e6, #fce8d9);
+  padding: 60px 30px;
+  border-radius: 35px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+  transition: all 0.3s ease;
+}
+
+.cta h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #6b4226;
+  margin-bottom: 30px;
+}
+
+.cta .btn {
+  padding: 16px 40px;
+  border-radius: 35px;
+  background: linear-gradient(135deg, #6b4226, #d4a373);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  margin: 0 12px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  transition: all 0.3s ease;
+}
+
+.cta .btn:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+  background: linear-gradient(135deg, #d4a373, #6b4226);
+}
+
+.cta .btn.secondary {
+  background: #ffb6b9;
+  color: #fff;
+}
+
+.cta .btn.secondary:hover {
+  transform: translateY(-3px) scale(1.03);
+  background: #ff8b94;
+  box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+}
+
+/* ================= FOOTER ================= */
+footer {
+  background: linear-gradient(135deg, #fff1e6, #fce8d9);
+  color: #6b4226;
+  text-align: center;
+  padding: 50px 20px;
+  font-size: 1rem;
+  font-weight: 500;
+  border-top-left-radius: 30px;
+  border-top-right-radius: 30px;
+  box-shadow: 0 -6px 20px rgba(0,0,0,0.08);
+}
+
+footer a {
+  color: #d4a373;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+footer a:hover {
+  color: #6b4226;
+  text-decoration: underline;
+}
+
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+  header { padding: 18px 25px; }
+  .hero h1 { font-size: 2.3rem; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <button class="close-btn" id="closeBtn">✕</button>
+  <ul>
+    <li><a href="{% url 'home' %}">🏠 Home</a></li>
+    <li><a href="{% url 'coffeeshop_list' %}">☕ Menu</a></li>
+    <li><a href="{% url 'about' %}">📖 About</a></li>
+    <li><a href="{% url 'contact' %}">📩 Contact</a></li>
+    <li><a href="{% url 'login' %}">🔐 Login</a></li>
+    <li><a href="{% url 'signup' %}">📝 Signup</a></li>
+  </ul>
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<header>
+  <div class="logo">Hiraya Coffee</div>
+  <button class="menu-btn" id="menuBtn">&#9776;</button>
+</header>
+
+<main class="container">
+
+<section class="hero">
+  <h1>About Hiraya Coffee</h1>
+  <p>Coffee is more than just a drink — it’s an experience.</p>
+  <a href="#our-story" class="scroll-btn">Learn More</a>
+</section>
+<section class="grid">
+  <div class="card" id="our-story">
+    <span class="emoji">🏠</span>
+    <h2>Our Story</h2>
+    <p>Hiraya Coffee was built from a vision to create a welcoming space where people can slow down, connect, and enjoy thoughtfully brewed coffee.</p>
+  </div>
+
+  <div class="card">
+    <span class="emoji">☕</span>
+    <h2>What We Offer</h2>
+    <ul>
+      <li>Espresso-based hot & iced drinks</li>
+      <li>Signature and seasonal beverages</li>
+      <li>Non-coffee options and refreshments</li>
+      <li>Fresh pastries and light snacks</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <span class="emoji">🌟</span>
+    <h2>Why Choose Us</h2>
+    <ul>
+      <li>Premium quality beans</li>
+      <li>Cozy and relaxing ambiance</li>
+      <li>Consistent and rich flavors</li>
+      <li>Affordable yet high-quality coffee</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <span class="emoji">🎶</span>
+    <h2>Coffee Experience</h2>
+    <p>We believe coffee is an experience — from the aroma to the last sip. Every detail is crafted to make your visit memorable.</p>
+  </div>
+
+  <div class="card">
+    <span class="emoji">🤝</span>
+    <h2>Community & Culture</h2>
+    <p>Hiraya Coffee is a space built for connection. We welcome students, professionals, and coffee lovers to gather, relax, and share meaningful conversations.</p>
+  </div>
+
+  <div class="card">
+    <span class="emoji">✅</span>
+    <h2>Our Commitment</h2>
+    <p>We are committed to quality, consistency, and customer satisfaction. Every cup delivers the same great experience you deserve.</p>
+  </div>
+
+  <!-- More cards with unique emojis -->
+  <div class="card"><span class="emoji">🌱</span><h2>Premium Beans</h2><p>Our beans are carefully sourced from trusted farms for the best flavor.</p></div>
+  <div class="card"><span class="emoji">👨‍🍳</span><h2>Barista Expertise</h2><p>Our baristas craft every cup with skill and care.</p></div>
+  <div class="card"><span class="emoji">🎃</span><h2>Seasonal Specials</h2><p>Discover limited edition drinks every season.</p></div>
+  <div class="card"><span class="emoji">♻️</span><h2>Eco-Friendly Practices</h2><p>We prioritize sustainability with eco-conscious packaging.</p></div>
+  <div class="card"><span class="emoji">🥐</span><h2>Pastry Pairings</h2><p>Enjoy freshly baked pastries with your coffee.</p></div>
+  <div class="card"><span class="emoji">❄️</span><h2>Cold Brew Collection</h2><p>Refresh yourself with our smooth cold brews.</p></div>
+  <div class="card"><span class="emoji">🧋</span><h2>Signature Lattes</h2><p>Unique latte flavors handcrafted for you.</p></div>
+  <div class="card"><span class="emoji">🎉</span><h2>Community Events</h2><p>We host events to bring coffee lovers together.</p></div>
+  <div class="card"><span class="emoji">💻</span><h2>Work-Friendly Spaces</h2><p>Comfortable seating for work or study.</p></div>
+  <div class="card"><span class="emoji">🎵</span><h2>Live Music Nights</h2><p>Enjoy live music while sipping your favorite drink.</p></div>
+  <div class="card"><span class="emoji">🍫</span><h2>Exclusive Blends</h2><p>Try our exclusive coffee blends crafted for connoisseurs.</p></div>
+  <div class="card"><span class="emoji">⭐</span><h2>Customer Reviews</h2><p>Our customers love the quality and ambiance.</p></div>
+  <div class="card"><span class="emoji">🌍</span><h2>Global Inspiration</h2><p>Our drinks are inspired by coffee cultures worldwide.</p></div>
+  <div class="card"><span class="emoji">🎁</span><h2>Gift Cards</h2><p>Share the joy of coffee with friends and family.</p></div><div class="card">
+  <span class="emoji">☀️</span><h2>Morning Vibes</h2><p>Start your day with our carefully brewed morning coffee that energizes and inspires.</p></div>
+
+</section>
+<section class="cta">
+  <h2>Let’s Share a Cup</h2>
+  <a href="{% url 'coffeeshop_list' %}" class="btn">View Menu</a>
+  <a href="{% url 'contact' %}" class="btn secondary">Contact Us</a>
+</section>
+
+
+
+</main>
+
+<footer>© 2026 Hiraya Coffee</footer>
+
+<script>
+const sidebar = document.getElementById("sidebar");
+const overlay = document.getElementById("overlay");
+const menuBtn = document.getElementById("menuBtn");
+const closeBtn = document.getElementById("closeBtn");
+
+menuBtn.onclick = () => {
+  sidebar.classList.add("active");
+  overlay.classList.add("active");
+};
+
+overlay.onclick = closeBtn.onclick = () => {
+  sidebar.classList.remove("active");
+  overlay.classList.remove("active");
+};
+</script>
+
+</body>
+</html>

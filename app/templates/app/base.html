@@ -7,10 +7,22 @@
      <link rel="stylesheet" href="{% static 'css/base.css' %}">
 </head>
 <body>
- {% include 'app/navbar.html' %}
-{% block content %}
+     {% include 'app/navbar.html' %}
 
-{% endblock %}
+     {% if user.is_authenticated %}
+     <p>Hi {{user.username}}</p>
+     <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+         <button type="submit">Log out</button>
+     </form>
+     {% else %}
+     <p> You are not logged in</p>
+
+     {% endif %}
+
+    {% block content %}
+
+    {% endblock %}
 <script src="{% static 'js/base.js' %}"></script>
 
 </body>

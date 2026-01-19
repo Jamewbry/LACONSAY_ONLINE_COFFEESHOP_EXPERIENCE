@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New CoffeeShop</title>
+  <style>
+    /* ===== Reset & Base ===== */
+    * {
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Montserrat','Segoe UI',sans-serif;
+    }
+
+    body {
+      background:#f8f5f0;
+      color:#3b2f2f;
+      line-height:1.6;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 50px auto;
+      padding: 0 20px;
+    }
+
+    h1 {
+      text-align:center;
+      color:#6b4f4f;
+      font-size:2.5rem;
+      margin-bottom:10px;
+    }
+
+    p.user-welcome {
+      text-align:center;
+      color:#555;
+      margin-bottom:30px;
+      font-size:1rem;
+    }
+
+    /* ===== Form Card ===== */
+    .form-card {
+      background:#fff;
+      border-radius:18px;
+      padding:30px 25px;
+      box-shadow:0 8px 25px rgba(0,0,0,0.08);
+      border:2px solid #b88c5a;
+      transition:0.3s;
+    }
+
+    .form-card:hover {
+      transform: translateY(-3px);
+      box-shadow:0 12px 30px rgba(0,0,0,0.12);
+    }
+
+    .form-card .form-group {
+      display:flex;
+      flex-direction:column;
+      margin-bottom:18px;
+    }
+
+    .form-card label {
+      font-weight:600;
+      margin-bottom:6px;
+      color:#6b4f4f;
+    }
+
+    .form-card input[type="text"],
+    .form-card input[type="number"],
+    .form-card input[type="file"] {
+      padding:12px 14px;
+      border-radius:12px;
+      border:1px solid #ddd;
+      font-size:1rem;
+      outline:none;
+      transition:border 0.2s ease;
+    }
+
+    .form-card input:focus {
+      border-color:#b88c5a;
+    }
+
+    /* ===== Image Preview ===== */
+    .preview {
+      text-align:center;
+      margin-top:15px;
+      margin-bottom:15px;
+    }
+
+    .preview img {
+      max-width:200px;
+      max-height:200px;
+      display:block;
+      margin:0 auto;
+      border-radius:12px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.1);
+      object-fit:cover;
+    }
+
+    /* ===== Button ===== */
+    .btn {
+      background:#b88c5a;
+      color:#fff;
+      padding:12px 25px;
+      border-radius:30px;
+      border:none;
+      font-weight:700;
+      cursor:pointer;
+      transition:0.3s;
+      width:100%;
+      font-size:1rem;
+    }
+
+    .btn:hover {
+      background:#a37749;
+      transform:translateY(-2px) scale(1.02);
+    }
+
+    @media (max-width:600px){
+      .form-card {
+        padding:25px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>New CoffeeShop</h1>
+    <p class="user-welcome">Hi username!</p>
+
+    <div class="form-card">
+      <form method="post" enctype="multipart/form-data">
+        <!-- CSRF Token for Django -->
+        {% csrf_token %}
+
+        <div class="form-group">
+          <label for="id_name">Name:</label>
+          <input type="text" id="id_name" name="name" placeholder="Enter CoffeeShop name..." required>
+        </div>
+
+        <div class="form-group">
+          <label for="id_location">Description:</label>
+          <input type="text" id="id_location" name="location" placeholder="Enter description..." required>
+        </div>
+
+        <div class="form-group">
+          <label for="id_price">Price (₱):</label>
+          <input type="number" id="id_price" name="price" min="0" step="0.01" placeholder="Enter price..." required>
+        </div>
+
+        <div class="form-group">
+          <label for="image">Image:</label>
+          <input type="file" id="image" name="image" accept="image/*" onchange="previewImage(event)">
+        </div>
+
+        <div class="preview">
+          <img id="output" alt="Image Preview" style="display:none;">
+        </div>
+
+        <button type="submit" class="btn">Save CoffeeShop</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Image preview function
+    function previewImage(event) {
+      const output = document.getElementById('output');
+      if(event.target.files && event.target.files[0]) {
+        output.src = URL.createObjectURL(event.target.files[0]);
+        output.style.display = "block";
+      }
+    }
+  </script>
+
+</body>
+</html>

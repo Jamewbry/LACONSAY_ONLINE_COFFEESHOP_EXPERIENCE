@@ -1,0 +1,14 @@
+{% extends 'app/base.html' %}
+{% block content %}
+
+<div class="coffeeshop-entry">
+
+  <h2>{{ object.name }}</h2>
+  <p><strong>Author:</strong> {{ object.author }}</p>
+  <p><strong>Location:</strong> {{ object.location }}</p>
+</div>
+
+<a href="{% url 'coffeeshop_update' object.pk %}"> + Update Details</a>
+<a href="{% url 'coffeeshop_delete' object.pk %}"> - Delete Details</a>
+
+{% endblock %}

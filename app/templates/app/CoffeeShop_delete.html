@@ -1,0 +1,10 @@
+{% extends 'app/base.html' %}
+{% load static %}
+{% block content %}
+    <h1>Edit Post</h1>
+    <form action="{% url 'coffeeshop_delete' object.pk %}" method="post">
+        {% csrf_token %}
+        <p> Are you sureyou want to delete" {{coffeeshop.title}}"?</p>
+        <input type="submit" value="Confirm">
+    </form>
+{% endblock content %}
